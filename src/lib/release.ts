@@ -9,7 +9,7 @@ export const ISSUES_URL = `${GITHUB_URL}/issues`;
 export const SDK_URL = `${GITHUB_URL}/blob/main/docs/plugins/README.md`;
 export const LINUX_DOC_URL = `${GITHUB_URL}/blob/main/docs/LINUX_WINE.md`;
 export const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
-export const DISCORD_URL = "https://discord.gg/jhdrzy522";
+export const DISCORD_URL = "https://discord.gg/JrEwvwAMKu";
 
 export type Asset = { name: string; size: number; url: string };
 export type Release = {
