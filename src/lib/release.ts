@@ -24,19 +24,19 @@ export type Release = {
 
 // Snapshot used when neither the build nor the browser can reach the GitHub API.
 export const FALLBACK_RELEASE: Release = {
-  tag: "v0.9.9",
-  version: "0.9.9",
-  date: "2026-12-14T15:01:41Z",
-  url: `${GITHUB_URL}/releases/tag/v0.9.9`,
+  tag: "v0.9.11",
+  version: "0.9.11",
+  date: "2026-12-14T21:06:59Z",
+  url: `${GITHUB_URL}/releases/tag/v0.9.11`,
   windows: {
-    name: "launchme-0.9.9-win64.zip",
-    size: 21434280,
-    url: `${GITHUB_URL}/releases/download/v0.9.9/launchme-0.9.9-win64.zip`,
+    name: "launchme-0.9.11-win64.zip",
+    size: 21443248,
+    url: `${GITHUB_URL}/releases/download/v0.9.11/launchme-0.9.11-win64.zip`,
   },
   linux: {
-    name: "launchme-0.9.9-x86_64.AppImage",
-    size: 186960376,
-    url: `${GITHUB_URL}/releases/download/v0.9.9/launchme-0.9.9-x86_64.AppImage`,
+    name: "launchme-0.9.11-x86_64.AppImage",
+    size: 187537912,
+    url: `${GITHUB_URL}/releases/download/v0.9.11/launchme-0.9.11-x86_64.AppImage`,
   },
   stars: 49,
 };
