@@ -1,4 +1,5 @@
-// Renders every route of the site into static HTML (dist/, dist/pl/, dist/v2/, dist/pl/v2/).
+// Renders the page into static HTML in both languages (dist/, dist/pl/). The old second layout's
+// addresses (/v2/, /pl/v2/) send visitors to the page that replaced it.
 // The newest GitHub release is fetched now and baked in; the browser refreshes it later.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -20,54 +21,72 @@ try {
   release = await server.fetchRelease((url, init) => fetch(url, { ...init, signal: controller.signal, headers: { ...(init?.headers ?? {}), ...auth, "User-Agent": "launchme-www" } }));
   clearTimeout(timer);
   if (release.stars == null) release.stars = server.FALLBACK_RELEASE.stars;
-  console.log(`release: ${release.tag} (${release.windows?.name ?? "no windows asset"}, ${release.linux?.name ?? "no linux asset"}), stars ${release.stars}`);
+  console.log(`release: ${release.tag} (${release.windows?.name ?? "no windows asset"}, ${release.linux?.name ?? "no linux asset"}, ${release.macos?.name ?? "no macos asset"}), stars ${release.stars}`);
 } catch (error) {
   console.warn("release: GitHub API unavailable, using the snapshot:", error.message);
 }
 
 const escape = (value) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const routePath = (lang, layout) => `${lang === "pl" ? "pl/" : ""}${layout === "v2" ? "v2/" : ""}`;
+const address = (lang) => site + server.routePath(lang);
 
-for (const { lang, layout } of server.routes) {
-  const { html, page, title, description } = server.render(lang, layout, release);
+for (const lang of server.languages) {
+  const { html, page, meta } = server.render(lang, release);
   const prefix = page.depth === 0 ? "./" : "../".repeat(page.depth);
-  const alternates = ["en", "pl"]
-    .map((other) => `<link rel="alternate" hreflang="${other}" href="${site}${routePath(other, layout)}" />`)
-    .join("\n    ");
+  const hero = server.heroPreload(prefix);
   const head = [
-    `<meta name="description" content="${escape(description)}" />`,
+    `<meta name="description" content="${escape(meta.description)}" />`,
+    `<link rel="canonical" href="${address(lang)}" />`,
+    ...server.languages.map((other) => `<link rel="alternate" hreflang="${other}" href="${address(other)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${address("en")}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:title" content="${escape(title)}" />`,
-    `<meta property="og:description" content="${escape(description)}" />`,
-    `<meta property="og:url" content="${site}${routePath(lang, layout)}" />`,
+    `<meta property="og:title" content="${escape(meta.title)}" />`,
+    `<meta property="og:description" content="${escape(meta.description)}" />`,
+    `<meta property="og:url" content="${address(lang)}" />`,
     `<meta property="og:site_name" content="launchme" />`,
     `<meta property="og:locale" content="${lang === "pl" ? "pl_PL" : "en_US"}" />`,
+    `<meta property="og:locale:alternate" content="${lang === "pl" ? "en_US" : "pl_PL"}" />`,
     `<meta property="og:image" content="${site}og.jpg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="launchme — all your PC games, made for a couch" />`,
+    `<meta property="og:image:alt" content="${escape(meta.imageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:image" content="${site}og.jpg" />`,
-    `<meta name="theme-color" content="#08090b" />`,
-    `<link rel="canonical" href="${site}${routePath(lang, layout)}" />`,
     `<link rel="icon" type="image/png" sizes="32x32" href="${prefix}favicon-32.png" />`,
     `<link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png" />`,
     `<link rel="manifest" href="${prefix}manifest.webmanifest" />`,
-    `<link rel="preload" as="image" href="${prefix}img/shots/shelves.webp" />`,
-    alternates,
+    `<link rel="preload" as="image" imagesrcset="${hero.srcset}" imagesizes="${hero.sizes}" fetchpriority="high" />`,
   ].join("\n    ");
   const data = JSON.stringify({ page, release }).replace(/</g, "\\u003c");
+  // Replacements are functions: a "$" in the page must stay a "$".
   let out = template
     .replace('<html lang="en"', `<html lang="${lang}"`)
-    .replace("<title>launchme</title>", `<title>${escape(title)}</title>`)
-    .replace("<!--head-->", head)
-    .replace("<!--app-->", html)
-    .replace("<!--page-data-->", `<script>window.__LAUNCHME__=${data}</script>`);
+    .replace("<title>launchme</title>", () => `<title>${escape(meta.title)}</title>`)
+    .replace("<!--head-->", () => head)
+    .replace("<!--app-->", () => html)
+    .replace("<!--page-data-->", () => `<script>window.__LAUNCHME__=${data}</script>`);
   if (page.depth > 0) out = out.replaceAll('"./assets/', `"${prefix}assets/`).replaceAll('"./favicon.svg"', `"${prefix}favicon.svg"`);
-  const target = path.join(dist, routePath(lang, layout), "index.html");
+  await write(path.join(server.routePath(lang), "index.html"), out);
+  await write(path.join(server.routePath(lang), "v2", "index.html"), redirect(lang));
+}
+
+function redirect(lang) {
+  return `<!doctype html>
+<html lang="${lang}">
+  <head>
+    <meta charset="UTF-8" />
+    <title>launchme</title>
+    <link rel="canonical" href="${address(lang)}" />
+    <meta http-equiv="refresh" content="0; url=../" />
+  </head>
+  <body><a href="../">launchme</a></body>
+</html>
+`;
+}
+
+async function write(file, text) {
+  const target = path.join(dist, file);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, out, "utf8");
-  console.log("wrote", path.relative(root, target), `${Math.round(out.length / 1024)} KB`);
+  await writeFile(target, text, "utf8");
+  console.log("wrote", path.relative(root, target), `${Math.round(text.length / 1024)} KB`);
 }
 
 await rm(path.join(root, ".ssr"), { recursive: true, force: true });

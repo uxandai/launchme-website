@@ -1,18 +1,22 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#07080a" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <!--head-->
+    <meta name="theme-color" content="#08090b" />
     <title>launchme</title>
-    <noscript>
-      <style>
-        [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
-      </style>
-    </noscript>
+    <!--head-->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // The visitor's system, before the first paint: the styles show its download button.
+      // Phones and tablets have nothing to download, and an iPad calls itself a Mac.
+      (function (ua) {
+        var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+        document.documentElement.dataset.os =
+          touchMac || /Android|iPhone|iPad|CrOS/.test(ua) ? "other" : /Windows/.test(ua) ? "windows" : /Macintosh/.test(ua) ? "macos" : /Linux|X11/.test(ua) ? "linux" : "other";
+      })(navigator.userAgent);
+    </script>
   </head>
   <body>
     <div id="root"><!--app--></div>

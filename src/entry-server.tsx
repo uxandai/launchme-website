@@ -1,25 +1,21 @@
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { App } from "./App";
-import { dictionaries, routeDepth, type Lang, type LayoutId } from "./lib/page";
+import { dictionaries, routeDepth, type Lang } from "./lib/page";
 import type { Release } from "./lib/release";
 
-export const routes: { lang: Lang; layout: LayoutId }[] = [
-  { lang: "en", layout: "v1" },
-  { lang: "pl", layout: "v1" },
-  { lang: "en", layout: "v2" },
-  { lang: "pl", layout: "v2" },
-];
+export const languages: Lang[] = ["en", "pl"];
 
-export function render(lang: Lang, layout: LayoutId, release: Release) {
-  const page = { lang, layout, depth: routeDepth(lang, layout) };
+export function render(lang: Lang, release: Release) {
+  const page = { lang, depth: routeDepth(lang) };
   const html = renderToString(
     <StrictMode>
       <App page={page} release={release} />
     </StrictMode>,
   );
-  const t = dictionaries[lang];
-  return { html, page, title: t.meta.title, description: t.meta.description };
+  return { html, page, meta: dictionaries[lang].meta };
 }
 
+export { routePath } from "./lib/page";
+export { heroPreload } from "./lib/pictures";
 export { fetchRelease, FALLBACK_RELEASE } from "./lib/release";

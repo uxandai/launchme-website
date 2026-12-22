@@ -1,6 +1,6 @@
 # launchme website
 
-The landing page of [launchme](https://github.com/uxandai/launchme) at https://uxandai.github.io/launchme-website/: React + Vite, prerendered to static HTML for `/`, `/pl/`, `/v2/` and `/pl/v2/`. No JavaScript runs on the server.
+The landing page of [launchme](https://github.com/uxandai/launchme) at https://uxandai.github.io/launchme-website/: one page in English (`/`) and Polish (`/pl/`), React + Vite, prerendered to static HTML. No JavaScript runs on the server. `/v2/` and `/pl/v2/`, an older second layout, redirect to it.
 
 `.github/workflows/pages.yml` builds and publishes it on every push to `main` and once a day. The build reads the newest launchme release from the GitHub API, so the download buttons, version and date update by themselves; after a release, `release.ps1 site` in the launchme repo rewrites `FALLBACK_RELEASE` (`src/lib/release.ts`), and pushing it here rebuilds the page at once.
 
@@ -13,17 +13,11 @@ npm run build      # dist/, the same as the workflow
 npm run preview    # serves dist/ on http://localhost:4173
 ```
 
-Texts live in `src/content/en.ts` and `src/content/pl.ts`.
+- Texts: `src/content/en.ts` and `src/content/pl.ts`.
+- Sections, in the order of the page: `src/App.tsx`.
+- Download buttons: a script in `index.html` names the visitor's system before the first paint and the styles show its button. A system without a file in the release gets no button. The Mac file is the asset ending in `macos-arm64.zip`.
 
-## Assets (committed, the workflow doesn't regenerate them)
+## Pictures (committed, the workflow doesn't make them)
 
-- `npm run art`: game covers, posters, landscapes, heroes and logos from the launcher's own artwork cache (`%LOCALAPPDATA%\Launchme`, from SteamGridDB) into `public/img/art/`, with `src/data/games.json`; plus one sprite per companion from `../res/companion/`.
-- `npm run assets`: screenshots from `../docs/screenshots/` and pad pictures into `public/img/`.
-- `npm run icons`: `og.jpg`, PNG icons and the web manifest, rendered with Edge (`CHANNEL=chrome` for Chrome).
-
-## Videos
-
-Drop files into `public/media/` and rebuild; the build checks which exist.
-
-- `hero.mp4` (and optionally `hero.webm`): a Play button over the main page's screenshot.
-- `interface.mp4` (and optionally `interface.webm`): the big screen of layout v2; until then it shows a slideshow of screenshots.
+- Screenshots: `public/img/<name>-<width>.webp` and `<name>-glow.webp`, a 48 px blurred copy used as the light around the picture. Sizes, and the part a phone shows, are in `src/lib/pictures.ts`.
+- `npm run icons`: `og.jpg`, PNG icons and the web manifest, rendered with Edge (`CHANNEL=chrome` for Chrome, `BROWSER=<path>` for another Chromium).

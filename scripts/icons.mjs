@@ -1,5 +1,5 @@
 // Renders the social preview (public/og.jpg) and the PNG icons from favicon.svg with a headless browser.
-// Run after changing the logo or the hero screenshot: node scripts/icons.mjs  (CHANNEL=chrome to use Chrome)
+// Run after changing the logo or the hero screenshot: node scripts/icons.mjs  (CHANNEL=chrome to use Chrome, BROWSER=<path> for any other Chromium)
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,10 +12,12 @@ const data = async (file, type) => `data:${type};base64,${(await readFile(file))
 const url = (file) => data(pub(file), "image/webp");
 const font = (pkg, file) => data(path.join(root, "node_modules", "@fontsource-variable", pkg, "files", file), "font/woff2");
 
-const browser = await chromium.launch({ channel: process.env.CHANNEL ?? "msedge", headless: true });
+const browser = await chromium.launch(process.env.BROWSER ? { executablePath: process.env.BROWSER } : { channel: process.env.CHANNEL ?? "msedge" });
 const page = await browser.newPage({ deviceScaleFactor: 1 });
 
 const logo = (await readFile(pub("favicon.svg"), "utf8")).replace("<svg ", '<svg class="mark" ');
+// The mark alone, without the icon's dark tile.
+const symbol = logo.replace(/<rect[^>]*>/, "").replace('viewBox="0 0 256 256"', 'viewBox="40 40 176 176"');
 
 // Social preview, 1200x630.
 await page.setViewportSize({ width: 1200, height: 630 });
@@ -23,31 +25,17 @@ await page.setContent(`<!doctype html><html><head><style>
   @font-face { font-family: Display; src: url(${await font("inter-tight", "inter-tight-latin-wght-normal.woff2")}) format("woff2"); font-weight: 100 900; }
   @font-face { font-family: Sans; src: url(${await font("inter", "inter-latin-wght-normal.woff2")}) format("woff2"); font-weight: 100 900; }
   * { margin: 0; box-sizing: border-box; }
-  body { width: 1200px; height: 630px; overflow: hidden; background: #08090b; color: #fff; font-family: Sans; position: relative; }
-  .glow { position: absolute; inset: 0; background:
-    radial-gradient(600px 420px at 78% 60%, rgb(232 194 106 / 0.28), transparent 70%),
-    radial-gradient(520px 380px at 8% 0%, rgb(90 110 255 / 0.22), transparent 70%); }
-  .shot { position: absolute; left: 560px; top: 118px; width: 820px; border-radius: 22px; padding: 8px; background: #000;
-    border: 1px solid rgb(255 255 255 / 0.14); box-shadow: 0 40px 120px -20px rgb(0 0 0 / 0.9);
-    transform: perspective(1400px) rotateY(-14deg) rotateX(4deg); transform-origin: left center; }
-  .shot img { display: block; width: 100%; border-radius: 15px; }
-  .copy { position: absolute; left: 72px; top: 76px; width: 560px; }
-  .brand { display: flex; align-items: center; gap: 14px; font-family: Display; font-weight: 650; font-size: 30px; letter-spacing: -0.02em; }
-  .mark { width: 46px; height: 46px; }
-  h1 { margin-top: 92px; font-family: Display; font-weight: 650; font-size: 66px; line-height: 1.02; letter-spacing: -0.04em; }
-  h1 span { display: block; color: rgb(255 255 255 / 0.5); }
-  p { margin-top: 30px; font-size: 22px; line-height: 1.45; color: rgb(255 255 255 / 0.66); max-width: 470px; }
-  .chips { position: absolute; left: 72px; bottom: 60px; display: flex; gap: 10px; }
-  .chips b { font-weight: 600; font-size: 16px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.16); background: rgb(255 255 255 / 0.05); color: rgb(255 255 255 / 0.85); }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #08090b; color: #f4f5f7; text-align: center; }
+  h1 { display: flex; align-items: center; justify-content: center; gap: 18px; padding-top: 44px; font: 640 88px/1 Display; letter-spacing: -0.045em; }
+  .mark { width: 72px; height: 72px; }
+  p { margin-top: 16px; font: 400 27px/1.3 Sans; color: #d3d5db; }
+  .glow { position: absolute; left: 60px; top: 220px; width: 1080px; filter: blur(50px) saturate(170%); opacity: 0.6; }
+  .shot { position: absolute; left: 110px; top: 232px; width: 980px; border-radius: 22px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); }
 </style></head><body>
-  <div class="glow"></div>
-  <div class="shot"><img src="${await url("img/shots/shelves.webp")}" /></div>
-  <div class="copy">
-    <div class="brand">${logo}launchme</div>
-    <h1>All your PC games.<span>Made for a couch.</span></h1>
-    <p>Native C++, no Electron. Steam, GOG, Epic, Xbox and more in one library.</p>
-  </div>
-  <div class="chips"><b>Free</b><b>Open source</b><b>Windows · Linux</b></div>
+  <img class="glow" src="${await url("img/mist-glow.webp")}" />
+  <img class="shot" src="${await url("img/mist-1600.webp")}" />
+  <h1>${symbol}launchme</h1>
+  <p>All your games in one launcher, on Windows, Linux and Mac.</p>
 </body></html>`);
 await page.waitForLoadState("networkidle");
 await page.evaluate(() => document.fonts.ready);
@@ -72,7 +60,7 @@ await writeFile(
     {
       name: "launchme",
       short_name: "launchme",
-      description: "A native game launcher for all your PC games.",
+      description: "All your games in one launcher, on Windows, Linux and Mac.",
       start_url: "./",
       display: "standalone",
       background_color: "#08090b",

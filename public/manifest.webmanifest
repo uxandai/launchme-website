@@ -1,7 +1,7 @@
 {
   "name": "launchme",
   "short_name": "launchme",
-  "description": "A native game launcher for all your PC games.",
+  "description": "All your games in one launcher, on Windows, Linux and Mac.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#08090b",

@@ -5,11 +5,11 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 
 const out = process.argv[2] ?? path.join(process.env.TEMP ?? ".", "launchme-shots");
-const routes = process.argv.slice(3).length ? process.argv.slice(3) : ["/", "/v2/"];
+const routes = process.argv.slice(3).length ? process.argv.slice(3) : ["/", "/pl/"];
 const base = process.env.BASE ?? "http://localhost:4173";
 await mkdir(out, { recursive: true });
 
-const browser = await chromium.launch({ channel: process.env.CHANNEL ?? "msedge", headless: true });
+const browser = await chromium.launch(process.env.BROWSER ? { executablePath: process.env.BROWSER } : { channel: process.env.CHANNEL ?? "msedge" });
 for (const [name, viewport] of [
   ["desktop", { width: 1440, height: 900 }],
   ["mobile", { width: 390, height: 844 }],

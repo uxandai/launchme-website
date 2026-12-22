@@ -19,6 +19,7 @@ const types = {
   ".mp4": "video/mp4",
   ".webm": "video/webm",
   ".json": "application/json",
+  ".webmanifest": "application/manifest+json",
 };
 
 createServer(async (req, res) => {

@@ -22,13 +22,11 @@ if (baked && root.hasChildNodes()) {
     </StrictMode>,
   );
 } else {
-  // Dev server: the route comes from the address bar (/, /pl/, /v2/, /pl/v2/).
-  const path = location.pathname;
-  const lang = /(^|\/)pl(\/|$)/.test(path) ? "pl" : "en";
-  const layout = /(^|\/)v2(\/|$)/.test(path) ? "v2" : "v1";
+  // Dev server: the language comes from the address bar (/ or /pl/).
+  const lang = /(^|\/)pl(\/|$)/.test(location.pathname) ? "pl" : "en";
   createRoot(root).render(
     <StrictMode>
-      <App page={{ lang, layout, depth: 0 }} release={FALLBACK_RELEASE} dev />
+      <App page={{ lang, depth: 0 }} release={FALLBACK_RELEASE} dev />
     </StrictMode>,
   );
 }

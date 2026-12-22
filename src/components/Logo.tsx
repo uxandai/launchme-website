@@ -1,6 +1,3 @@
-import { motion } from "motion/react";
-import { cn } from "../lib/cn";
-
 export const SYMBOL_PATH = "M28 228 V128 A100 100 0 0 1 228 128 V228 H172 V128 A44 44 0 0 0 84 128 V172 H128 V228 Z";
 
 const LETTERS = [
@@ -28,33 +25,6 @@ export function LogoFull({ className }: { className?: string }) {
       <path d={SYMBOL_PATH} fill="currentColor" />
       {LETTERS.map((d, i) => (
         <path key={i} d={d} fill="currentColor" />
-      ))}
-    </svg>
-  );
-}
-
-/** The wordmark drawn letter by letter, for the big v2 hero. */
-export function LogoAnimated({ className }: { className?: string }) {
-  return (
-    <svg viewBox="20 20 1044 216" className={cn("overflow-visible", className)} role="img" aria-label="launchme">
-      <motion.path
-        d={SYMBOL_PATH}
-        fill="currentColor"
-        initial={{ opacity: 0, y: 40, scale: 0.85 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        style={{ transformOrigin: "128px 128px" }}
-        transition={{ type: "spring", stiffness: 120, damping: 16 }}
-      />
-      {LETTERS.map((d, i) => (
-        <motion.path
-          key={i}
-          d={d}
-          fill="currentColor"
-         
-          initial={{ opacity: 0, y: 60, filter: "blur(10px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ delay: 0.25 + i * 0.06, type: "spring", stiffness: 140, damping: 18 }}
-        />
       ))}
     </svg>
   );

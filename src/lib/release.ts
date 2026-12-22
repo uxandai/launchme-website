@@ -7,7 +7,7 @@ export const LATEST_URL = `${GITHUB_URL}/releases/latest`;
 export const CHANGELOG_URL = `${GITHUB_URL}/tree/main/changelog`;
 export const ISSUES_URL = `${GITHUB_URL}/issues`;
 export const SDK_URL = `${GITHUB_URL}/blob/main/docs/plugins/README.md`;
-export const LINUX_DOC_URL = `${GITHUB_URL}/blob/main/docs/LINUX_WINE.md`;
+export const MAC_OPEN_URL = `${GITHUB_URL}#opening-the-app-it-is-not-signed-with-an-apple-developer-id`;
 export const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 export const DISCORD_URL = "https://discord.gg/JrEwvwAMKu";
 
@@ -17,8 +17,12 @@ export type Release = {
   version: string;
   date: string | null;
   url: string;
+  /** The portable zip. */
   windows: Asset | null;
+  windowsSetup?: Asset | null;
   linux: Asset | null;
+  /** Missing until 0.9.20; the page hides its button without it. */
+  macos?: Asset | null;
   stars: number | null;
 };
 
@@ -32,6 +36,11 @@ export const FALLBACK_RELEASE: Release = {
     name: "launchme-0.9.19-win64.zip",
     size: 24960137,
     url: `${GITHUB_URL}/releases/download/v0.9.19/launchme-0.9.19-win64.zip`,
+  },
+  windowsSetup: {
+    name: "launchme-0.9.19-win64-setup.exe",
+    size: 22863995,
+    url: `${GITHUB_URL}/releases/download/v0.9.19/launchme-0.9.19-win64-setup.exe`,
   },
   linux: {
     name: "launchme-0.9.19-x86_64.AppImage",
@@ -54,8 +63,10 @@ export function releaseFromApi(release: GhRelease, stars: number | null): Releas
     version: release.tag_name.replace(/^v/, ""),
     date: release.published_at,
     url: release.html_url,
-    windows: pick((name) => name.endsWith(".zip") && (name.includes("win") || name.includes("windows"))),
-    linux: pick((name) => name.endsWith(".appimage") || name.includes("linux")),
+    windows: pick((name) => name.endsWith(".zip") && /win(64|dows|-)/.test(name) && !name.includes("darwin")),
+    windowsSetup: pick((name) => name.endsWith("setup.exe")),
+    linux: pick((name) => name.endsWith(".appimage")),
+    macos: pick((name) => name.endsWith("macos-arm64.zip")),
     stars,
   };
 }
@@ -73,10 +84,13 @@ export async function fetchRelease(fetcher: typeof fetch = fetch): Promise<Relea
     const info = (await repo.json()) as { stargazers_count?: number };
     stars = typeof info.stargazers_count === "number" ? info.stargazers_count : null;
   }
-  return releaseFromApi(data, stars);
+  const release = releaseFromApi(data, stars);
+  // A release that holds only a helper is not the launcher: keep what the page already has.
+  if (!release.windows && !release.windowsSetup) throw new Error(`no launcher in ${data.tag_name}`);
+  return release;
 }
 
-const CACHE_KEY = "launchme-release-v1";
+const CACHE_KEY = "launchme-release-v2";
 
 // The baked release renders first (also in the static HTML); the browser then asks GitHub for
 // the newest one, so a new release shows up without rebuilding the site.
