@@ -5,13 +5,13 @@ export type Shot = { id: PictureId; alt: string; /** Drawn as a window on a desk
 
 /** Screenshots stacked in one frame; the chosen one fades in, and so does its light behind the frame. */
 export function Screen({ shots, value, eager = false, sizes = WIDE }: { shots: Shot[]; value?: PictureId; eager?: boolean; sizes?: string }) {
-  const { asset } = usePage();
+  const { asset, lang } = usePage();
   const active = value ?? shots[0].id;
   const { w, h, phone } = pictures[shots[0].id];
   return (
     <div className={phone === undefined ? "screen" : "screen cut"} style={{ aspectRatio: `${w} / ${h}` }}>
       {shots.map(({ id }) => (
-        <img key={id} className="glow" data-on={id === active || undefined} src={asset(`img/${id}-glow.webp`)} alt="" aria-hidden loading={eager ? "eager" : "lazy"} />
+        <img key={id} className="glow" data-on={id === active || undefined} src={asset(src(id, "glow", lang))} alt="" aria-hidden loading={eager ? "eager" : "lazy"} />
       ))}
       <div className="glass">
         {shots.map(({ id, alt, floating }, index) => {
@@ -20,8 +20,8 @@ export function Screen({ shots, value, eager = false, sizes = WIDE }: { shots: S
           return (
             <div key={id} className={floating ? "shot floating" : "shot"} data-on={on || undefined} aria-hidden={on ? undefined : true}>
               <img
-                src={asset(src(id, picture.widths[1] ?? picture.widths[0]))}
-                srcSet={srcSet(id, asset)}
+                src={asset(src(id, picture.widths[1] ?? picture.widths[0], lang))}
+                srcSet={srcSet(id, lang, asset)}
                 sizes={sizes}
                 width={picture.w}
                 height={picture.h}

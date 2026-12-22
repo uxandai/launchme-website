@@ -9,7 +9,7 @@ export const pl: Dict = {
   },
   nav: { label: "Główna", skip: "Przejdź do treści", download: "Pobierz", language: "English", languageLabel: "Switch to English" },
   hero: {
-    lead: "Wszystkie Twoje gry w jednym launcherze. Na Windows, Linuksie i Macu.",
+    lead: "Wszystkie Twoje gry w jednym launcherze. Na Windowsie, Linuksie i Macu.",
     download: { windows: "Pobierz na Windows", linux: "Pobierz na Linuksa", macos: "Pobierz na Maca", other: "Zobacz pliki do pobrania" },
     also: "Inne systemy:",
     free: "Za darmo, z otwartym kodem",

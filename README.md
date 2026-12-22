@@ -19,5 +19,5 @@ npm run preview    # serves dist/ on http://localhost:4173
 
 ## Pictures (committed, the workflow doesn't make them)
 
-- Screenshots: `public/img/<name>-<width>.webp` and `<name>-glow.webp`, a 48 px blurred copy used as the light around the picture. Sizes, and the part a phone shows, are in `src/lib/pictures.ts`.
+- Screenshots: `public/img/<name>-<width>.webp` and `<name>-glow.webp`, a 48 px blurred copy used as the light around the picture. Sizes, and the part a phone shows, are in `src/lib/pictures.ts`. Pictures marked `spoken` have a Polish copy in `public/img/pl/`.
 - `npm run icons`: `og.jpg`, PNG icons and the web manifest, rendered with Edge (`CHANNEL=chrome` for Chrome, `BROWSER=<path>` for another Chromium).
