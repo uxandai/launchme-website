@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DownloadButton } from "../components/Download";
 import { LogoSymbol } from "../components/Logo";
 import { Screen } from "../components/Screen";
+import { StoreRow } from "../components/StoreRow";
 import { panelOf, Segments } from "../components/Segments";
 import { usePage } from "../lib/page";
 
@@ -15,6 +16,7 @@ export function Hero() {
         launchme
       </h1>
       <p className="lead">{t.hero.lead}</p>
+      <StoreRow />
       <DownloadButton />
       <div className="hero-screen">
         <Segments

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { GameBox } from "../components/GameBox";
 import { Screen } from "../components/Screen";
 import { panelOf, Segments } from "../components/Segments";
 import { usePage } from "../lib/page";
@@ -10,18 +9,13 @@ const keys = <T extends object>(object: T) => Object.keys(object) as (keyof T & 
 export function Library() {
   const { t } = usePage();
   return (
-    <section className="split">
+    <section className="split library">
       <div className="copy">
         <h2>{t.library.title}</h2>
         <p>{t.library.text}</p>
         <p>{t.library.native}</p>
       </div>
       <Screen shots={[{ id: "list-plus", alt: t.library.alt }]} sizes={HALF} />
-      <ul className="names" aria-label={t.library.storesLabel}>
-        {t.library.stores.map((store) => (
-          <li key={store}>{store}</li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -97,19 +91,6 @@ export function Downloads() {
           value={scheme}
         />
       </div>
-    </section>
-  );
-}
-
-export function Boxes() {
-  const { t } = usePage();
-  return (
-    <section className="split flip">
-      <div className="copy">
-        <h2>{t.boxes.title}</h2>
-        <p>{t.boxes.text}</p>
-      </div>
-      <GameBox />
     </section>
   );
 }

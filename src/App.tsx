@@ -1,8 +1,9 @@
 import { makePage, PageProvider, type PageInfo } from "./lib/page";
 import { useLiveRelease, type Release } from "./lib/release";
+import { Extras, Freeze } from "./sections/Extras";
 import { Footer, Get, Nav } from "./sections/Frame";
 import { Hero } from "./sections/Hero";
-import { Boxes, Downloads, Friends, GamePage, Library, Looks, Stores } from "./sections/Tour";
+import { Downloads, Friends, GamePage, Library, Looks, Stores } from "./sections/Tour";
 
 export type AppProps = { page: PageInfo; release: Release; dev?: boolean };
 
@@ -17,7 +18,8 @@ export function App({ page, release: baked, dev = false }: AppProps) {
         <Looks />
         <Stores />
         <Downloads />
-        <Boxes />
+        <Freeze />
+        <Extras />
         <Friends />
         <GamePage />
         <Get />
