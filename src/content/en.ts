@@ -140,6 +140,9 @@ export const en = {
     items: [
       { name: "Mods", text: "ReShade, OptiScaler and DLSS, on Windows and for Proton games on Linux." },
       { name: "Frame rate", text: "An FPS counter and a limiter, where the system and the game allow it." },
+      { name: "Achievements", text: "A card with its own sound when you earn one, from Steam, GOG, Epic, Xbox and emulators. launchme keeps its own copy, even if the store forgets." },
+      { name: "Add-ons", text: "Pick the extra textures, voices and DLC of Epic and GOG games before you install, and see how much space each one takes." },
+      { name: "Power", text: "Battery and power modes in the side drawer. On the ROG Ally and SteamOS handhelds, also a power limit for each game." },
       { name: "Properties", text: "Covers, descriptions, launch options and scripts, all yours to change." },
     ],
   },

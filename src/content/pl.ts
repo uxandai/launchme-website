@@ -142,6 +142,9 @@ export const pl: Dict = {
     items: [
       { name: "Mody", text: "ReShade, OptiScaler i DLSS: na Windows, a na Linuksie w grach przez Protona." },
       { name: "Klatki", text: "Licznik FPS i ogranicznik, o ile pozwalają na to system i gra." },
+      { name: "Osiągnięcia", text: "Karta z własnym dźwiękiem, gdy coś zdobędziesz: ze Steama, GOG-a, Epica, Xboxa i emulatorów. launchme trzyma też własną kopię, nawet gdy sklep o nich zapomni." },
+      { name: "Dodatki", text: "Przed instalacją gry z Epica lub GOG-a wybierasz tekstury, głosy i DLC, a przy każdym widzisz rozmiar." },
+      { name: "Zasilanie", text: "Bateria i tryby zasilania w bocznej szufladzie. Na ROG Ally i handheldach ze SteamOS także limit mocy dla każdej gry." },
       { name: "Właściwości", text: "Okładki, opisy, opcje uruchamiania i skrypty. Wszystko zmienisz po swojemu." },
     ],
   },
