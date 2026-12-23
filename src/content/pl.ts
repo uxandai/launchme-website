@@ -92,7 +92,8 @@ export const pl: Dict = {
       emulation: { title: "Konsole obok gier na PC", text: "Wskaż foldery z ROM-ami. launchme znajdzie emulatory, sprawdzi, czy nie brakuje BIOS-u, i pokaże każdą konsolę jako kafelek.", alt: "Kafelki GameCube, Switcha, PlayStation, Wii, Amigi i innych systemów" },
       music: { title: "Muzyka z gier", text: "Odtwarzaj soundtracki ze Steama albo znajdź muzykę z gry na YouTubie." },
       pads: { title: "Zrobiony pod pada", text: "Sprawdzisz każdy przycisk i gałkę. Na Windowsie haptyka DualSense działa przez Bluetooth w grach, które ją obsługują." },
-      news: { title: "Nowości o Twoich grach", text: "Aktualizacje, premiery i wiadomości w jednym miejscu. Nazywa się Glance.", alt: "Glance: lista gier, które niedługo wyjdą na Steamie" },
+      profiles: { title: "Każdy ma swój profil", text: "Osobna biblioteka, ustawienia i PIN dla każdej osoby. Dziecku wybierasz kolekcje i ustawiasz dzienny limit czasu.", people: ["Ty", "Dziecko", "Gość"] },
+      news: { title: "Co niedługo wychodzi", text: "Kalendarz premier z podziałem na miesiące, najbardziej wyczekiwane gry na Steamie i wiadomości w Twoim języku. Wszystko w Glance.", alt: "Glance: najbardziej wyczekiwane gry na Steamie z datami premier" },
     },
   },
   friends: {

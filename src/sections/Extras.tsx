@@ -29,9 +29,10 @@ function Cell({ name, title, text, children }: { name: string; title: string; te
 }
 
 export function Extras() {
-  const { t, asset } = usePage();
+  const { t, asset, lang } = usePage();
   const { items } = t.extras;
   const img = (file: string) => asset(`img/extras/${file}.webp`);
+  const calendar = (width: number) => asset(`img/${lang === "pl" ? "pl/" : ""}extras/calendar-${width}.webp`);
   return (
     <section className="wide">
       <div className="copy">
@@ -80,8 +81,18 @@ export function Extras() {
             <path d="M80 62h10v9h9v10h-9v9H80v-9h-9V71h9z" />
           </svg>
         </Cell>
+        <Cell name="profiles" {...items.profiles}>
+          <ul className="people" aria-hidden>
+            {["wizard", "dragon", "owl"].map((face, i) => (
+              <li key={face} className={face}>
+                <span><img src={img(`face-${face}`)} width="96" height="96" alt="" loading="lazy" decoding="async" /></span>
+                {items.profiles.people[i]}
+              </li>
+            ))}
+          </ul>
+        </Cell>
         <Cell name="news" {...items.news}>
-          <img className="shelf" src={img("glance-842")} width="842" height="614" alt={items.news.alt} loading="lazy" decoding="async" />
+          <img className="shelf" src={calendar(1504)} srcSet={`${calendar(800)} 800w, ${calendar(1504)} 1504w`} sizes="(min-width: 900px) 760px, 100vw" width="1504" height="568" alt={items.news.alt} loading="lazy" decoding="async" />
         </Cell>
       </ul>
     </section>

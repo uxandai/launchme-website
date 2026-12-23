@@ -90,7 +90,8 @@ export const en = {
       emulation: { title: "Consoles next to PC games", text: "Point launchme at your ROM folders. It finds your emulators, checks for missing BIOS files and shows each console as a tile.", alt: "Tiles for GameCube, Switch, PlayStation, Wii, Amiga and other systems" },
       music: { title: "Game soundtracks", text: "Play the ones you own on Steam, or find a game’s music on YouTube." },
       pads: { title: "Made for a controller", text: "Test every button and stick. On Windows, DualSense haptics work over Bluetooth in games that support them." },
-      news: { title: "News about your games", text: "Updates, premieres and headlines in one place, called Glance.", alt: "Glance: a list of games coming soon to Steam" },
+      profiles: { title: "Everyone has their own", text: "A separate library, settings and PIN for each person. For a child you pick the collections and set a daily limit.", people: ["You", "Child", "Guest"] },
+      news: { title: "What’s coming out", text: "A release calendar by month, the most wanted games on Steam and gaming news in your language, all in one place called Glance.", alt: "Glance: the most wanted games on Steam with their release dates" },
     },
   },
   friends: {
