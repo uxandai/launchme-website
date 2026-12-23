@@ -10,6 +10,7 @@ const all = {
   window: { w: 1600, h: 850, widths: [800, 1600], phone: 0 },
   "list-plus": { w: 1600, h: 900, widths: [800, 1600], phone: 0 },
   psfive: { w: 1600, h: 900, widths: [800, 1600], phone: 0 },
+  flix: { w: 1600, h: 900, widths: [800, 1600], phone: 0, spoken: true },
   xmb: { w: 1600, h: 900, widths: [800, 1600], phone: 0 },
   metro: { w: 1600, h: 900, widths: [800, 1600], phone: 9 },
   game: { w: 1600, h: 900, widths: [800, 1600] },

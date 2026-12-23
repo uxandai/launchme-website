@@ -28,10 +28,11 @@ export const pl: Dict = {
   },
   looks: {
     title: "Wybierz swój ekran główny",
-    text: "Tryb TV ma siedem układów pod pada i własne dźwięki. Tryb desktop ma 17 motywów kolorystycznych. Oba mogą być ciemne lub jasne, z rogami zaokrąglonymi albo kwadratowymi.",
+    text: "Tryb TV ma osiem układów pod pada i własne dźwięki. U góry mogą być kategorie, zakładki albo nic. Tryb desktop ma 17 motywów kolorystycznych. Oba mogą być ciemne lub jasne, z rogami zaokrąglonymi albo kwadratowymi.",
     switchLabel: "Układy ekranu głównego",
     items: {
       psfive: { name: "PSfive", alt: "Układ PSfive: na górze zakładki i małe kafelki, niżej logo gry i przycisk Graj" },
+      flix: { name: "Flix", alt: "Układ Flix z zakładkami u góry: tło na cały ekran, logo gry i rząd szerokich kafelków" },
       xmb: { name: "XMB", alt: "Układ XMB: kolekcje w poziomie, gry z wybranej kolekcji w pionie" },
       metro: { name: "Metro", alt: "Układ Metro: duże kolorowe kafelki, tutaj po jednym na konsolę" },
     },

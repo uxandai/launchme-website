@@ -26,10 +26,11 @@ export const en = {
   },
   looks: {
     title: "Pick a home screen",
-    text: "TV mode has seven layouts made for a controller, with sounds to match. Desktop mode has 17 colour themes. Both can be dark or light, with rounded or square corners.",
+    text: "TV mode has eight layouts made for a controller, with sounds to match. Categories, tabs or nothing at the top: you choose. Desktop mode has 17 colour themes. Both can be dark or light, with rounded or square corners.",
     switchLabel: "Home layouts",
     items: {
       psfive: { name: "PSfive", alt: "PSfive layout: tabs and small tiles on top, the game’s logo and a Play button below" },
+      flix: { name: "Flix", alt: "Flix layout with tabs at the top: a full-screen background, the game’s logo and a row of wide tiles" },
       xmb: { name: "XMB", alt: "XMB layout: collections run across, the games of one collection run down" },
       metro: { name: "Metro", alt: "Metro layout: large coloured tiles, here one for each console" },
     },
