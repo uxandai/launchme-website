@@ -11,7 +11,7 @@ export const en = {
     storesLabel: "Stores in the library",
     download: { windows: "Download for Windows", linux: "Download for Linux", macos: "Download for Mac", other: "See downloads" },
     also: "Other systems:",
-    free: "Free and open source",
+    free: "Free forever, open source",
     switchLabel: "Show the app",
     tv: "TV mode",
     window: "Desktop mode",
@@ -20,13 +20,13 @@ export const en = {
   },
   library: {
     title: "Every store, one library",
-    text: "Your games side by side, wherever you bought them. GOG, Epic, Amazon and itch.io games install without those stores’ own apps. Emulated games, Minecraft from Prism Launcher and your own folders fit in too.",
+    text: "Your games stand side by side, so you don’t have to remember what came from where. GOG, Epic, Amazon and itch.io games install without those stores’ own apps. Emulated games, Minecraft from Prism Launcher and your own folders fit in too.",
     native: "On Linux and Mac, launchme picks the native version first. If there isn’t one, the Windows game runs through Proton or Wine.",
     alt: "The library as a list, with the poster of Hades II on the left and its details on the right",
   },
   looks: {
-    title: "Pick a home screen",
-    text: "TV mode has eight layouts made for a controller, with sounds to match. Categories, tabs or nothing at the top: you choose. Desktop mode has 17 colour themes. Both can be dark or light, with rounded or square corners.",
+    title: "It’s simply cool to use",
+    text: "TV mode has eight home screens made for a controller, with sounds to match. Categories, tabs or nothing at the top: you choose. Desktop mode has 17 colour themes. Both can be dark or light, with rounded or square corners. None of it makes games run faster. It’s here anyway.",
     switchLabel: "Home layouts",
     items: {
       psfive: { name: "PSfive", alt: "PSfive layout: tabs and small tiles on top, the game’s logo and a Play button below" },
@@ -36,7 +36,7 @@ export const en = {
     },
   },
   stores: {
-    title: "Find something to play",
+    title: "More games. Obviously.",
     switchLabel: "Store tabs",
     items: {
       deals: {
@@ -62,8 +62,8 @@ export const en = {
     },
   },
   downloads: {
-    title: "One screen for every download",
-    text: "See what is installing, how fast it goes and what comes next. Pause it, reorder it, or just watch the disc spin.",
+    title: "Downloads worth staring at",
+    text: "What is installing, how fast it goes and what comes next, all on one screen. Pause it, reorder it, or just watch the disc spin.",
     switchLabel: "Colours",
     dark: "Dark",
     light: "Light",
@@ -79,14 +79,14 @@ export const en = {
     shown: "When each frame appears",
     modes: {
       free: { name: "No limit", text: "Every frame takes as long as it takes, so motion speeds up and slows down." },
-      even: { name: "Even frames", text: "Each frame waits for its slot. This is the steadiest motion." },
+      even: { name: "Even frames", text: "Each frame waits politely for its slot. This is the steadiest motion." },
       quick: { name: "Low latency", text: "The wait moves to before the game draws the next frame, so it reacts to you sooner." },
     },
     hint: "Drawn for this page, not a measurement.",
   },
   sense: {
     title: "Your DualSense, fully awake",
-    text: "Over Bluetooth, most PC games treat it like any other controller. launchme shows it to the game as if it were plugged in with a cable, so games made for it can use everything it has.",
+    text: "Over Bluetooth, most PC games treat it like any other controller. launchme tells the game it’s on a cable. A white lie, but now games made for the DualSense can use everything it has.",
     parts: {
       triggers: { name: "Adaptive triggers", text: "The bowstring pulls back and the brake pedal pushes." },
       haptics: { name: "Haptics", text: "Rain, gravel and footsteps in your hands, as strong as you like." },
@@ -97,14 +97,14 @@ export const en = {
     where: "The Bluetooth bridge works on Windows with up to four DualSense or DualSense Edge controllers. It needs drivers, which launchme helps you install, and a game that supports the DualSense. The Linux version is experimental.",
   },
   phone: {
-    title: "Your phone joins in",
+    title: "The remote you can call",
     text: "Scan a code and your phone becomes a remote, a touchpad and a keyboard for the big screen. Browse the library and start or install a game from the sofa.",
     game: "While you play, it keeps walkthroughs, guides, achievements and the soundtrack next to the game.",
     where: "It opens in the phone’s browser and can be added to the home screen. The computer has to be on, and pairing takes a PIN.",
     alt: "Three phone screens: a game to play now, the library, and the remote with a touchpad",
   },
   freeze: {
-    title: "Freeze a game, come back later",
+    title: "Freeze a game. It won’t mind.",
     text: "Suspend one game, start another, and pick up the first exactly where you stopped. No saving, no loading screens.",
     limits: "Works on Windows, Linux and Mac once you turn on Quick Resume. A frozen game stays in memory, so it’s gone after a restart. Online games may disconnect.",
     running: "Running",
@@ -112,25 +112,25 @@ export const en = {
     hint: "Drawn for this page. Pick the suspended game to switch.",
   },
   extras: {
-    title: "What else it does",
+    title: "Wait, there’s more",
     items: {
-      trailers: { title: "Trailers behind the menu", text: "Stay on a game and its trailer starts, even if you didn’t buy it on Steam. Press R3 for full screen, or add your own videos. You turn trailers on in Settings." },
+      trailers: { title: "Trailers behind the menu", text: "Linger on a game and its trailer starts, even if you didn’t buy it on Steam. Press R3 for full screen, or add your own videos. You turn trailers on in Settings." },
       assistant: {
         title: "An AI assistant with character",
-        text: "She knows your library, remembers your chats and helps you pick a game. She’s optional, and runs on Gemini, Claude, Grok or your own Ollama.",
-        ask: "What should I play?",
+        text: "She remembers what you played. Possibly too well. She also knows your library, remembers your chats and helps you pick a game. She’s optional, and runs on Gemini, Claude, Grok or your own Ollama.",
+        ask: "412 games. Let’s finish one.",
         alt: "Mika, one of the assistant’s characters, holding a controller",
       },
-      saves: { title: "Saves with a way back", text: "Turn on automatic backups for PC and emulated games, and restore an older copy when you need it.", copies: ["Before playing", "After playing"], restore: "Restore" },
+      saves: { title: "Saves with a way back", text: "Turn on automatic backups for PC and emulated games, and restore an older copy when you regret a decision. In the game, that is.", copies: ["Before playing", "After playing"], restore: "Restore" },
       emulation: { title: "Consoles next to PC games", text: "Point launchme at your ROM folders. It finds your emulators, checks for missing BIOS files and shows each console as a tile.", alt: "Tiles for GameCube, Switch, PlayStation, Wii, Amiga and other systems" },
-      music: { title: "Game soundtracks", text: "Play the ones you own on Steam, or find a game’s music on YouTube." },
-      pads: { title: "Made for a controller", text: "Every screen works without a mouse. Test each button and stick, and check how much battery is left." },
+      music: { title: "Boss music for the dishes", text: "Play the soundtracks you own on Steam, or find a game’s music on YouTube." },
+      pads: { title: "The mouse has the night off", text: "Every screen works with just a controller. Test each button and stick, and check how much battery is left." },
       profiles: { title: "Everyone has their own", text: "A separate library, settings and PIN for each person. For a child you pick the collections and set a daily limit.", people: ["You", "Child", "Guest"] },
       news: { title: "What’s coming out", text: "A release calendar by month, the most wanted games on Steam and gaming news in your language, all in one place called Glance.", alt: "Glance: the most wanted games on Steam with their release dates" },
     },
   },
   friends: {
-    title: "See who’s playing",
+    title: "Playing without you",
     text: "Friends from Steam, Xbox and Epic share one list. Chat with your Steam friends and join their game when it allows it.",
     alt: "A small friends panel above the bottom bar, with a Join button next to a friend who is playing Hades II",
   },
@@ -143,13 +143,13 @@ export const en = {
       { name: "Achievements", text: "A card with its own sound when you earn one, from Steam, GOG, Epic, Xbox and emulators. launchme keeps its own copy, even if the store forgets." },
       { name: "Add-ons", text: "Pick the extra textures, voices and DLC of Epic and GOG games before you install, and see how much space each one takes." },
       { name: "Power", text: "Battery and power modes in the side drawer. On the ROG Ally and SteamOS handhelds, also a power limit for each game." },
-      { name: "Properties", text: "Covers, descriptions, launch options and scripts, all yours to change." },
+      { name: "Properties", text: "Covers, descriptions, launch options and scripts. Change whatever bothers you." },
     ],
   },
   get: {
     title: "Get launchme",
     version: "Version",
-    number: "Release {n} since October 2026.",
+    number: "Release {n} since October 2026. I hear there are other hobbies.",
     installer: "Installer",
     zip: "Zip, no installation",
     appimage: "AppImage",
@@ -163,7 +163,7 @@ export const en = {
       open: "How to open it the first time",
       why: "Apple hasn’t signed the app, so macOS blocks the first start.",
     },
-    note: "I build launchme with AI coding agents and use it every day. If something breaks, tell me on",
+    note: "launchme is free and always will be. I build it with AI coding agents and use it every day. If something breaks, tell me on",
     or: "or",
   },
   footer: {
