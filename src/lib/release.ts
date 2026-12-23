@@ -24,6 +24,8 @@ export type Release = {
   /** Missing until 0.9.20; the page hides its button without it. */
   macos?: Asset | null;
   stars: number | null;
+  /** Which release of the launcher this is, counted when the page is built. */
+  number?: number | null;
 };
 
 // Snapshot used when neither the build nor the browser can reach the GitHub API.
@@ -90,7 +92,19 @@ export async function fetchRelease(fetcher: typeof fetch = fetch): Promise<Relea
   return release;
 }
 
-const CACHE_KEY = "launchme-release-v2";
+/** How many versions of the launcher are out: the helpers' own releases don't count. */
+export async function countReleases(fetcher: typeof fetch = fetch): Promise<number> {
+  let count = 0;
+  for (let page = 1; ; ++page) {
+    const answer = await fetcher(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`, { headers: { Accept: "application/vnd.github+json" } });
+    if (!answer.ok) throw new Error(`GitHub API ${answer.status}`);
+    const list = (await answer.json()) as { tag_name: string; draft?: boolean }[];
+    count += list.filter((release) => /^v\d/.test(release.tag_name) && !release.draft).length;
+    if (list.length < 100) return count;
+  }
+}
+
+const CACHE_KEY = "launchme-release-v3";
 
 // The baked release renders first (also in the static HTML); the browser then asks GitHub for
 // the newest one, so a new release shows up without rebuilding the site.
@@ -113,7 +127,7 @@ export function useLiveRelease(initial: Release): Release {
     fetchRelease()
       .then((fresh) => {
         if (cancelled) return;
-        const merged = { ...fresh, stars: fresh.stars ?? initial.stars };
+        const merged = { ...fresh, stars: fresh.stars ?? initial.stars, number: fresh.tag === initial.tag ? initial.number : null };
         setRelease(merged);
         try {
           sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), release: merged }));

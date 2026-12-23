@@ -18,4 +18,4 @@ export function render(lang: Lang, release: Release) {
 
 export { routePath } from "./lib/page";
 export { heroPreload } from "./lib/pictures";
-export { fetchRelease, FALLBACK_RELEASE } from "./lib/release";
+export { countReleases, fetchRelease, FALLBACK_RELEASE } from "./lib/release";

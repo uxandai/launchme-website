@@ -18,10 +18,12 @@ let release = server.FALLBACK_RELEASE;
 try {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
-  release = await server.fetchRelease((url, init) => fetch(url, { ...init, signal: controller.signal, headers: { ...(init?.headers ?? {}), ...auth, "User-Agent": "launchme-www" } }));
+  const github = (url, init) => fetch(url, { ...init, signal: controller.signal, headers: { ...(init?.headers ?? {}), ...auth, "User-Agent": "launchme-www" } });
+  release = await server.fetchRelease(github);
+  release.number = await server.countReleases(github).catch(() => null);
   clearTimeout(timer);
   if (release.stars == null) release.stars = server.FALLBACK_RELEASE.stars;
-  console.log(`release: ${release.tag} (${release.windows?.name ?? "no windows asset"}, ${release.linux?.name ?? "no linux asset"}, ${release.macos?.name ?? "no macos asset"}), stars ${release.stars}`);
+  console.log(`release: ${release.tag} (${release.windows?.name ?? "no windows asset"}, ${release.linux?.name ?? "no linux asset"}, ${release.macos?.name ?? "no macos asset"}), stars ${release.stars}, release number ${release.number}`);
 } catch (error) {
   console.warn("release: GitHub API unavailable, using the snapshot:", error.message);
 }

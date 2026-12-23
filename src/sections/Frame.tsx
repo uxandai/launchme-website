@@ -31,6 +31,7 @@ export function Get() {
         <p>
           {t.get.version} {release.version}
           {release.date ? `, ${formatDate(release.date, lang)}` : ""}
+          {release.number ? `. ${t.get.number.replace("{n}", String(release.number))}` : ""}
         </p>
       </div>
       <Systems macOpenUrl={MAC_OPEN_URL} />

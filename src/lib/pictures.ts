@@ -19,6 +19,7 @@ const all = {
   switch: { w: 1600, h: 894, widths: [800, 1600], phone: 39, spoken: true },
   "downloads-dark": { w: 1480, h: 600, widths: [800, 1480], phone: 2, spoken: true },
   "downloads-light": { w: 1480, h: 600, widths: [800, 1480], phone: 2, spoken: true },
+  phone: { w: 1400, h: 980, widths: [800, 1400], spoken: true },
   friends: { w: 730, h: 464, widths: [730], spoken: true },
 } as const;
 
