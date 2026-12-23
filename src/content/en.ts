@@ -116,8 +116,8 @@ export const en = {
     items: {
       trailers: { title: "Trailers behind the menu", text: "Linger on a game and its trailer starts, even if you didn’t buy it on Steam. Press R3 for full screen, or add your own videos. You turn trailers on in Settings." },
       assistant: {
-        title: "An AI assistant with character",
-        text: "She remembers what you played. Possibly too well. She also knows your library, remembers your chats and helps you pick a game. She’s optional, and runs on Gemini, Claude, Grok or your own Ollama.",
+        title: "She remembers what you played. Possibly too well.",
+        text: "An AI assistant who knows your library, remembers your chats and helps you pick a game. She’s optional, and runs on Gemini, Claude, Grok or your own Ollama.",
         ask: "412 games. Let’s finish one.",
         alt: "Mika, one of the assistant’s characters, holding a controller",
       },

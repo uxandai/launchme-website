@@ -118,14 +118,14 @@ export const pl: Dict = {
     items: {
       trailers: { title: "Zwiastun w tle menu", text: "Zawahaj się nad grą, a ruszy jej zwiastun, nawet jeśli nie masz jej ze Steama. R3 otwiera go na pełnym ekranie, możesz też dodać własne filmy. Zwiastuny włączasz w Ustawieniach." },
       assistant: {
-        title: "Asystentka AI z charakterem",
-        text: "Pamięta, w co grasz. Niepokojąco dobrze. Zna też Twoją bibliotekę, pamięta rozmowy i pomaga wybrać grę. Jest opcjonalna, a działa na Gemini, Claude, Groku albo Twojej Ollamie.",
+        title: "Pamięta, w co grasz. Niepokojąco dobrze.",
+        text: "Asystentka AI, która zna Twoją bibliotekę, pamięta rozmowy i pomaga wybrać grę. Jest opcjonalna, a działa na Gemini, Claude, Groku albo Twojej Ollamie.",
         ask: "412 gier. Skończmy jedną.",
         alt: "Mika, jedna z postaci asystentki, z padem w dłoniach",
       },
       saves: { title: "Kopie zapisów gry", text: "Włącz automatyczne kopie dla gier na PC i z emulatorów, a gdy pożałujesz jakiejś decyzji, przywrócisz starszą. Niestety tylko w grze.", copies: ["Przed grą", "Po grze"], restore: "Przywróć" },
       emulation: { title: "Konsole obok gier na PC", text: "Wskaż foldery z ROM-ami. launchme znajdzie emulatory, sprawdzi, czy nie brakuje BIOS-u, i pokaże każdą konsolę jako kafelek.", alt: "Kafelki GameCube, Switcha, PlayStation, Wii, Amigi i innych systemów" },
-      music: { title: "Muzyka z gier do zmywania", text: "Odtwarzaj soundtracki ze Steama albo znajdź muzykę z gry na YouTubie." },
+      music: { title: "Soundtrack do zmywania", text: "Odtwarzaj soundtracki ze Steama albo znajdź muzykę z gry na YouTubie." },
       pads: { title: "Mysz ma dziś wolne", text: "Każdy ekran obsłużysz samym padem. Sprawdzisz też każdy przycisk, gałkę i stan baterii." },
       profiles: { title: "Każdy ma swój profil", text: "Osobna biblioteka, ustawienia i PIN dla każdej osoby. Dziecku wybierasz kolekcje i ustawiasz dzienny limit czasu.", people: ["Ty", "Dziecko", "Gość"] },
       news: { title: "Co niedługo wychodzi", text: "Kalendarz premier z podziałem na miesiące, najbardziej wyczekiwane gry na Steamie i wiadomości w Twoim języku. Wszystko w Glance.", alt: "Glance: najbardziej wyczekiwane gry na Steamie z datami premier" },
