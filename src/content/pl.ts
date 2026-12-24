@@ -37,7 +37,7 @@ export const pl: Dict = {
       xmb: { name: "XMB", alt: "Układ XMB: kolekcje w poziomie, gry z wybranej kolekcji w pionie" },
       metro: { name: "Metro", alt: "Układ Metro: duże kolorowe kafelki, tutaj po jednym na konsolę" },
       glassy: { name: "Glassy", alt: "Układ Glassy: kafelki z matowego szkła na tle grafiki z gry" },
-      strips: { name: "Pasy", alt: "Układ Pasy: gry jako wysokie, ukośne pasy obok siebie, wybrany jest szerszy" },
+      strips: { name: "Strips", alt: "Układ Strips: gry jako wysokie, ukośne pasy obok siebie, wybrany jest szerszy" },
     },
   },
   shelves: {
