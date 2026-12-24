@@ -16,6 +16,7 @@ const all = {
   metro: { w: 1600, h: 900, widths: [800, 1600], phone: 9 },
   glassy: { w: 1600, h: 900, widths: [800, 1600], phone: 0, spoken: true },
   strips: { w: 1600, h: 900, widths: [800, 1600], phone: 0, spoken: true },
+  catalogue: { w: 1600, h: 900, widths: [800, 1600], phone: 0, spoken: true },
   wall: { w: 1600, h: 900, widths: [800, 1600], phone: 0, spoken: true },
   album: { w: 1600, h: 900, widths: [800, 1600], phone: 0, spoken: true },
   coverflow: { w: 1600, h: 900, widths: [800, 1600], phone: 50, spoken: true },

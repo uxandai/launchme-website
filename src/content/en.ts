@@ -40,9 +40,10 @@ export const en = {
   },
   shelves: {
     title: "Now arrange the shelves",
-    text: "The library has nine views, from a sensible list to boxes you can turn around in your hands. Yes, you will spend an evening choosing one. No, that doesn’t count as playing.",
+    text: "The library has ten views, from a sensible list to boxes you can turn around in your hands. Yes, you will spend an evening choosing one. No, that doesn’t count as playing.",
     switchLabel: "Library views",
     items: {
+      catalogue: { name: "Catalogue", alt: "Catalogue view: collections, stores and consoles in a compact list on the left, posters of the games on the right" },
       wall: { name: "Wall", alt: "Wall view: rows of posters, the chosen one unfolded into a wide card with the game’s picture and logo" },
       album: { name: "Album", alt: "Album view: a list of titles on the picture’s own colour, the poster in the middle and the game’s picture behind it" },
       coverflow: { name: "Coverflow", alt: "Coverflow view: game cases in a row, the chosen one facing you" },
@@ -115,7 +116,7 @@ export const en = {
   phone: {
     title: "The remote you can call",
     text: "Scan a code and your phone becomes a remote, a touchpad and a keyboard for the big screen. Browse the library and start or install a game from the sofa.",
-    game: "While you play, it keeps walkthroughs, guides, achievements and the soundtrack next to the game.",
+    game: "While you play, it keeps walkthroughs, guides, achievements and the soundtrack next to the game. With a mod, Balatro deals your hand straight onto it. That part is a first try, so be gentle.",
     where: "It opens in the phone’s browser and can be added to the home screen. The computer has to be on, and pairing takes a PIN.",
     alt: "Three phone screens: a game to play now, the library, and the remote with a touchpad",
   },

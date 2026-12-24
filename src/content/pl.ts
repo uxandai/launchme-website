@@ -42,9 +42,10 @@ export const pl: Dict = {
   },
   shelves: {
     title: "A teraz ustaw półki",
-    text: "Biblioteka ma dziewięć widoków: od rozsądnej listy po pudełka, które możesz obracać w rękach. Tak, wybieranie zajmie ci cały wieczór. Nie, to się nie liczy jako granie.",
+    text: "Biblioteka ma dziesięć widoków: od rozsądnej listy po pudełka, które możesz obracać w rękach. Tak, wybieranie zajmie ci cały wieczór. Nie, to się nie liczy jako granie.",
     switchLabel: "Widoki biblioteki",
     items: {
+      catalogue: { name: "Katalog", alt: "Widok Katalog: po lewej zwarta lista kolekcji, sklepów i konsol, po prawej plakaty gier" },
       wall: { name: "Ściana", alt: "Widok Ściana: rzędy plakatów, a wybrany rozkłada się w szeroką kartę z grafiką i logo gry" },
       album: { name: "Album", alt: "Widok Album: lista tytułów na kolorze wziętym z grafiki, pośrodku okładka, za nią obraz z gry" },
       coverflow: { name: "Coverflow", alt: "Widok Coverflow: pudełka gier w rzędzie, wybrane stoi przodem" },
@@ -117,7 +118,7 @@ export const pl: Dict = {
   phone: {
     title: "Telefon robi za pilota",
     text: "Zeskanuj kod, a telefon stanie się pilotem, touchpadem i klawiaturą do dużego ekranu. Przejrzysz bibliotekę i z kanapy włączysz albo zainstalujesz grę. Jak każdy pilot wpadnie kiedyś między poduszki, ale do tego da się zadzwonić.",
-    game: "Gdy grasz, masz na nim solucje, poradniki, osiągnięcia i soundtrack z tej gry.",
+    game: "Gdy grasz, masz na nim solucje, poradniki, osiągnięcia i soundtrack z tej gry. A z modem Balatro rozdaje karty prosto na telefon. To dopiero pierwsza próba, więc z wyczuciem.",
     where: "Otwiera się w przeglądarce telefonu i da się dodać do ekranu głównego. Komputer musi być włączony, a parowanie wymaga PIN-u.",
     alt: "Trzy ekrany telefonu: gra na teraz, biblioteka i pilot z touchpadem",
   },
