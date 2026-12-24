@@ -9,6 +9,7 @@ const all = {
   mist: { w: 2560, h: 1440, widths: [800, 1600, 2560], phone: 0 },
   window: { w: 1600, h: 850, widths: [800, 1600], phone: 0 },
   "list-plus": { w: 1600, h: 900, widths: [800, 1600], phone: 0 },
+  blades: { w: 1600, h: 900, widths: [800, 1600], phone: 0, spoken: true },
   psfive: { w: 1600, h: 900, widths: [800, 1600], phone: 0 },
   flix: { w: 1600, h: 900, widths: [800, 1600], phone: 0, spoken: true },
   xmb: { w: 1600, h: 900, widths: [800, 1600], phone: 0 },

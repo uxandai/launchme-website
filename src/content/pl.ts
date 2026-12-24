@@ -28,9 +28,10 @@ export const pl: Dict = {
   },
   looks: {
     title: "Po prostu fajnie się go używa",
-    text: "Tryb TV ma osiem ekranów głównych pod pada i własne dźwięki. U góry mogą być kategorie, zakładki albo nic. Tryb desktop ma 17 motywów kolorystycznych. Oba mogą być ciemne lub jasne, z rogami zaokrąglonymi albo kwadratowymi. Gry od tego nie przyspieszą. Trudno.",
+    text: "Tryb TV ma dziewięć ekranów głównych pod pada i własne dźwięki. U góry mogą być kategorie, zakładki albo nic. Tryb desktop ma 17 motywów kolorystycznych. Oba mogą być ciemne lub jasne, z rogami zaokrąglonymi albo kwadratowymi. Gry od tego nie przyspieszą. Trudno.",
     switchLabel: "Układy ekranu głównego",
     items: {
+      blades: { name: "Blades", alt: "Układ Blades: na górze ostatnie gry, niżej kafle sklepów, zrzutów ekranu, znajomych i reszty, a przy krawędzi czeka następna zakładka" },
       psfive: { name: "PSfive", alt: "Układ PSfive: na górze zakładki i małe kafelki, niżej logo gry i przycisk Graj" },
       flix: { name: "Flix", alt: "Układ Flix z zakładkami u góry: tło na cały ekran, logo gry i rząd szerokich kafelków" },
       xmb: { name: "XMB", alt: "Układ XMB: kolekcje w poziomie, gry z wybranej kolekcji w pionie" },
@@ -126,7 +127,7 @@ export const pl: Dict = {
       saves: { title: "Kopie zapisów gry", text: "Włącz automatyczne kopie dla gier na PC i z emulatorów, a gdy pożałujesz jakiejś decyzji, przywrócisz starszą. Niestety tylko w grze.", copies: ["Przed grą", "Po grze"], restore: "Przywróć" },
       emulation: { title: "Konsole obok gier na PC", text: "Wskaż foldery z ROM-ami. launchme znajdzie emulatory, sprawdzi, czy nie brakuje BIOS-u, i pokaże każdą konsolę jako kafelek.", alt: "Kafelki GameCube, Switcha, PlayStation, Wii, Amigi i innych systemów" },
       music: { title: "Soundtrack do zmywania", text: "Odtwarzaj soundtracki ze Steama albo znajdź muzykę z gry na YouTubie." },
-      pads: { title: "Mysz ma dziś wolne", text: "Każdy ekran obsłużysz samym padem. Sprawdzisz też każdy przycisk, gałkę i stan baterii." },
+      pads: { title: "Mysz ma dziś wolne", text: "Każdy ekran obsłużysz samym padem, a wyszukiwarka znajdzie grę, znajomych i to jedno ustawienie, które na pewno było tu wczoraj. Sprawdzisz też każdy przycisk, gałkę i stan baterii." },
       profiles: { title: "Każdy ma swój profil", text: "Osobna biblioteka, ustawienia i PIN dla każdej osoby. Dziecku wybierasz kolekcje i ustawiasz dzienny limit czasu.", people: ["Ty", "Dziecko", "Gość"] },
       news: { title: "Co niedługo wychodzi", text: "Kalendarz premier z podziałem na miesiące, najbardziej wyczekiwane gry na Steamie i wiadomości w Twoim języku. Wszystko w Glance.", alt: "Glance: najbardziej wyczekiwane gry na Steamie z datami premier" },
     },

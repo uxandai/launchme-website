@@ -23,7 +23,7 @@ export function Library() {
 export function Looks() {
   const { t } = usePage();
   const { items } = t.looks;
-  const [layout, setLayout] = useState<keyof typeof items>("psfive");
+  const [layout, setLayout] = useState<keyof typeof items>("blades");
   return (
     <section className="wide">
       <div className="copy">

@@ -26,9 +26,10 @@ export const en = {
   },
   looks: {
     title: "It’s simply cool to use",
-    text: "TV mode has eight home screens made for a controller, with sounds to match. Categories, tabs or nothing at the top: you choose. Desktop mode has 17 colour themes. Both can be dark or light, with rounded or square corners. None of it makes games run faster. It’s here anyway.",
+    text: "TV mode has nine home screens made for a controller, with sounds to match. Categories, tabs or nothing at the top: you choose. Desktop mode has 17 colour themes. Both can be dark or light, with rounded or square corners. None of it makes games run faster. It’s here anyway.",
     switchLabel: "Home layouts",
     items: {
+      blades: { name: "Blades", alt: "Blades layout: recent games on top, tiles for stores, screenshots, friends and more below, and the next blade waiting at the edge" },
       psfive: { name: "PSfive", alt: "PSfive layout: tabs and small tiles on top, the game’s logo and a Play button below" },
       flix: { name: "Flix", alt: "Flix layout with tabs at the top: a full-screen background, the game’s logo and a row of wide tiles" },
       xmb: { name: "XMB", alt: "XMB layout: collections run across, the games of one collection run down" },
@@ -124,7 +125,7 @@ export const en = {
       saves: { title: "Saves with a way back", text: "Turn on automatic backups for PC and emulated games, and restore an older copy when you regret a decision. In the game, that is.", copies: ["Before playing", "After playing"], restore: "Restore" },
       emulation: { title: "Consoles next to PC games", text: "Point launchme at your ROM folders. It finds your emulators, checks for missing BIOS files and shows each console as a tile.", alt: "Tiles for GameCube, Switch, PlayStation, Wii, Amiga and other systems" },
       music: { title: "Boss music for the dishes", text: "Play the soundtracks you own on Steam, or find a game’s music on YouTube." },
-      pads: { title: "The mouse has the night off", text: "Every screen works with just a controller. Test each button and stick, and check how much battery is left." },
+      pads: { title: "The mouse has the night off", text: "Every screen works with just a controller, and the search finds games, friends and that one setting you swear was here yesterday. Test each button and stick, and check how much battery is left." },
       profiles: { title: "Everyone has their own", text: "A separate library, settings and PIN for each person. For a child you pick the collections and set a daily limit.", people: ["You", "Child", "Guest"] },
       news: { title: "What’s coming out", text: "A release calendar by month, the most wanted games on Steam and gaming news in your language, all in one place called Glance.", alt: "Glance: the most wanted games on Steam with their release dates" },
     },
