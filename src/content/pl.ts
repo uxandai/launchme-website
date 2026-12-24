@@ -36,6 +36,21 @@ export const pl: Dict = {
       flix: { name: "Flix", alt: "Układ Flix z zakładkami u góry: tło na cały ekran, logo gry i rząd szerokich kafelków" },
       xmb: { name: "XMB", alt: "Układ XMB: kolekcje w poziomie, gry z wybranej kolekcji w pionie" },
       metro: { name: "Metro", alt: "Układ Metro: duże kolorowe kafelki, tutaj po jednym na konsolę" },
+      glassy: { name: "Glassy", alt: "Układ Glassy: kafelki z matowego szkła na tle grafiki z gry" },
+      strips: { name: "Pasy", alt: "Układ Pasy: gry jako wysokie, ukośne pasy obok siebie, wybrany jest szerszy" },
+    },
+  },
+  shelves: {
+    title: "A teraz ustaw półki",
+    text: "Biblioteka ma dziewięć widoków: od rozsądnej listy po pudełka, które możesz obracać w rękach. Tak, wybieranie zajmie ci cały wieczór. Nie, to się nie liczy jako granie.",
+    switchLabel: "Widoki biblioteki",
+    items: {
+      wall: { name: "Ściana", alt: "Widok Ściana: rzędy plakatów, a wybrany rozkłada się w szeroką kartę z grafiką i logo gry" },
+      album: { name: "Album", alt: "Widok Album: lista tytułów na kolorze wziętym z grafiki, pośrodku okładka, za nią obraz z gry" },
+      coverflow: { name: "Coverflow", alt: "Widok Coverflow: pudełka gier w rzędzie, wybrane stoi przodem" },
+      bigbox: { name: "Big Box", alt: "Widok Big Box: tytuły po lewej, obok pudełko gry w 3D, po prawej logo i szczegóły" },
+      stage: { name: "Scena", alt: "Widok Scena: grafika gry na cały ekran, a na niej lista tytułów" },
+      overview: { name: "Przegląd", alt: "Widok Przegląd: siatka szerokich kafelków i panel z opisem wybranej gry" },
     },
   },
   stores: {

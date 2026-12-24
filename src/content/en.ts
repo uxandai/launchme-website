@@ -34,6 +34,21 @@ export const en = {
       flix: { name: "Flix", alt: "Flix layout with tabs at the top: a full-screen background, the game’s logo and a row of wide tiles" },
       xmb: { name: "XMB", alt: "XMB layout: collections run across, the games of one collection run down" },
       metro: { name: "Metro", alt: "Metro layout: large coloured tiles, here one for each console" },
+      glassy: { name: "Glassy", alt: "Glassy layout: frosted glass tiles over the game’s picture" },
+      strips: { name: "Strips", alt: "Strips layout: games as tall slanted strips side by side, the chosen one wider" },
+    },
+  },
+  shelves: {
+    title: "Now arrange the shelves",
+    text: "The library has nine views, from a sensible list to boxes you can turn around in your hands. Yes, you will spend an evening choosing one. No, that doesn’t count as playing.",
+    switchLabel: "Library views",
+    items: {
+      wall: { name: "Wall", alt: "Wall view: rows of posters, the chosen one unfolded into a wide card with the game’s picture and logo" },
+      album: { name: "Album", alt: "Album view: a list of titles on the picture’s own colour, the poster in the middle and the game’s picture behind it" },
+      coverflow: { name: "Coverflow", alt: "Coverflow view: game cases in a row, the chosen one facing you" },
+      bigbox: { name: "Big Box", alt: "Big Box view: titles on the left, the game’s box in 3D beside them, its logo and details on the right" },
+      stage: { name: "Stage", alt: "Stage view: the game’s picture fills the screen, with a list of titles over it" },
+      overview: { name: "Overview", alt: "Overview: wide tiles in a grid and a panel about the chosen game" },
     },
   },
   stores: {

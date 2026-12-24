@@ -38,6 +38,24 @@ export function Looks() {
   );
 }
 
+export function Shelves() {
+  const { t } = usePage();
+  const { items } = t.shelves;
+  const [view, setView] = useState<keyof typeof items>("wall");
+  return (
+    <section className="wide">
+      <div className="copy">
+        <h2>{t.shelves.title}</h2>
+        <p>{t.shelves.text}</p>
+      </div>
+      <Segments name="view" label={t.shelves.switchLabel} items={keys(items).map((id) => ({ id, name: items[id].name }))} value={view} onChange={setView} />
+      <div {...panelOf("view", view)}>
+        <Screen shots={keys(items).map((id) => ({ id, alt: items[id].alt }))} value={view} />
+      </div>
+    </section>
+  );
+}
+
 export function Stores() {
   const { t } = usePage();
   const { items } = t.stores;
