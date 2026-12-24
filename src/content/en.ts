@@ -134,7 +134,7 @@ export const en = {
       trailers: { title: "Trailers behind the menu", text: "Linger on a game and its trailer starts, even if you didn’t buy it on Steam. Press R3 for full screen, or add your own videos. You turn trailers on in Settings." },
       assistant: {
         title: "She remembers what you played. Possibly too well.",
-        text: "An AI assistant who knows your library, remembers your chats and helps you pick a game. She’s optional, and runs on Gemini, Claude, Grok or your own Ollama.",
+        text: "An AI assistant who knows your library, remembers your chats and helps you pick a game. She’s optional, and runs on Gemini, Claude, Grok or your own Ollama. launchme suggests a local model that fits your graphics card, and it politely leaves the memory when a game starts.",
         ask: "412 games. Let’s finish one.",
         alt: "Mika, one of the assistant’s characters, holding a controller",
       },

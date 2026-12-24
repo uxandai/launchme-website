@@ -136,7 +136,7 @@ export const pl: Dict = {
       trailers: { title: "Zwiastun w tle menu", text: "Zawahaj się nad grą, a ruszy jej zwiastun, nawet jeśli nie masz jej ze Steama. R3 otwiera go na pełnym ekranie, możesz też dodać własne filmy. Zwiastuny włączasz w Ustawieniach." },
       assistant: {
         title: "Pamięta, w co grasz. Niepokojąco dobrze.",
-        text: "Asystentka AI, która zna Twoją bibliotekę, pamięta rozmowy i pomaga wybrać grę. Jest opcjonalna, a działa na Gemini, Claude, Groku albo Twojej Ollamie.",
+        text: "Asystentka AI, która zna Twoją bibliotekę, pamięta rozmowy i pomaga wybrać grę. Jest opcjonalna, a działa na Gemini, Claude, Groku albo Twojej Ollamie. launchme podpowie lokalny model pod Twoją kartę graficzną, a ten grzecznie zwolni pamięć, gdy odpalasz grę.",
         ask: "412 gier. Skończmy jedną.",
         alt: "Mika, jedna z postaci asystentki, z padem w dłoniach",
       },
