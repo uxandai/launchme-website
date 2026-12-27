@@ -30,24 +30,24 @@ export type Release = {
 
 // Snapshot used when neither the build nor the browser can reach the GitHub API.
 export const FALLBACK_RELEASE: Release = {
-  tag: "v0.9.19",
-  version: "0.9.19",
-  date: "2026-12-21T09:31:06Z",
-  url: `${GITHUB_URL}/releases/tag/v0.9.19`,
+  tag: "v1.4.3",
+  version: "1.4.3",
+  date: "2026-12-27T11:37:38Z",
+  url: `${GITHUB_URL}/releases/tag/v1.4.3`,
   windows: {
-    name: "launchme-0.9.19-win64.zip",
-    size: 24960137,
-    url: `${GITHUB_URL}/releases/download/v0.9.19/launchme-0.9.19-win64.zip`,
+    name: "launchme-1.4.3-win64.zip",
+    size: 27580043,
+    url: `${GITHUB_URL}/releases/download/v1.4.3/launchme-1.4.3-win64.zip`,
   },
   windowsSetup: {
-    name: "launchme-0.9.19-win64-setup.exe",
+    name: "launchme-1.4.3-win64-setup.exe",
     size: 22863995,
-    url: `${GITHUB_URL}/releases/download/v0.9.19/launchme-0.9.19-win64-setup.exe`,
+    url: `${GITHUB_URL}/releases/download/v1.4.3/launchme-1.4.3-win64-setup.exe`,
   },
   linux: {
-    name: "launchme-0.9.19-x86_64.AppImage",
-    size: 206514680,
-    url: `${GITHUB_URL}/releases/download/v0.9.19/launchme-0.9.19-x86_64.AppImage`,
+    name: "launchme-1.4.3-x86_64.AppImage",
+    size: 214166008,
+    url: `${GITHUB_URL}/releases/download/v1.4.3/launchme-1.4.3-x86_64.AppImage`,
   },
   stars: 49,
 };
